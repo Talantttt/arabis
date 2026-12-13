@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arabis — сайт ресторана и автоматизация</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Демо для ресторана: бронь стола, онлайн-заказ, сервисы, прайс и админ-панель.">
+<meta property="og:title" content="Arabis — сайт ресторана и автоматизация">
+<meta property="og:description" content="Бронь стола, онлайн-заказ, прайс и админ-панель в одном демо.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1D2A23;--green:#1F3A2E;--leaf:#4E6B57;--rose:#A93F56;--blush:#F3DDDD;--petal:#E6B3B8;--bg:#F8F5F4;--card:#fff;--line:#E5DDDB;--mute:#5C655F;--ok:#DCEBDD;--okt:#235233}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 16px/1.55 'Manrope',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2{font-family:'Yeseva One',Georgia,serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,62px)}h2{font-size:clamp(27px,3.6vw,38px);margin-bottom:10px}
+h3{font-size:18px;line-height:1.3;margin:0 0 6px}
+p{margin:0}a{color:var(--rose)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid #D98C98;outline-offset:2px}
+.w{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:44px 0;scroll-margin-top:64px}
+.lead{color:var(--mute);max-width:680px;margin-bottom:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--m,260px)),1fr))}
+.two{display:grid;gap:20px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:12px;border:1px solid var(--rose);background:var(--rose);color:#fff;font-weight:700;text-decoration:none}
+.btn:hover{background:#8F3247}.btn.alt{background:#fff;color:var(--ink);border-color:#CFC3C1}.btn.alt:hover{background:var(--blush)}
+.btn:disabled{background:#CFC7C5;border-color:#CFC7C5;color:#57504F}
+.small{font-size:14px;color:var(--mute)}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.between{justify-content:space-between}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700;background:var(--blush);color:#7B2438}
+.tag.g{background:var(--ok);color:var(--okt)}.tag.y{background:#FBEBCB;color:#704A00}.tag.b{background:#DDE6F2;color:#25446D}.tag.n{background:#E8E5E3;color:#4F4B49}
+/* навигация */
+#nav{position:sticky;top:0;z-index:10;background:var(--green);color:#fff}
+#nav .w{display:flex;align-items:center;gap:16px;padding-top:8px;padding-bottom:8px}
+#nav b{font:400 22px 'Yeseva One',Georgia,serif;margin-right:auto}#nav b small{font:500 13px 'Manrope',sans-serif;opacity:.8}
+#nav nav{display:flex;gap:6px}
+#nav button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid transparent;background:transparent;color:#DCE7E0;font-weight:600;font-size:15px}
+#nav button:hover{border-color:#54705F}#nav button[aria-current]{background:#fff;color:var(--green)}
+#nav .s{display:none}
+/* главный экран */
+.hero{background:var(--green);color:#fff;overflow:hidden;padding:0}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero .t{padding:64px 0}.hero p{font-size:18px;color:#D9E4DD;margin:18px 0 26px;max-width:500px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:32px}.facts b{display:block;font-size:24px}.facts span{font-size:14px;color:#C3D2C9}
+.arches{display:block;width:100%;height:auto}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid #CFC3C1;background:#fff;font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+label.f{display:grid;gap:5px;font-size:14px;font-weight:600}
+.f input,.f select{width:100%;min-height:48px;padding:10px 12px;border:1px solid #CFC3C1;border-radius:10px;background:#fff;font-size:16px;font-weight:500}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+/* схема зала */
+.hall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:#EFE9E6;border-radius:14px;padding:16px;margin:14px 0 10px}
+.zone{grid-column:1/-1;font-size:13px;font-weight:700;color:var(--mute)}
+.tbl{min-height:64px;border-radius:12px;border:2px solid var(--leaf);background:#fff;font-weight:800;line-height:1.2;padding:6px 2px}
+.tbl small{display:block;font-weight:500;font-size:12px}.tbl.round{border-radius:32px}
+.tbl:disabled{background:#DCD4D1;border-color:#DCD4D1;color:#6A6260}
+.tbl[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+/* меню */
+.dish{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.dish>div{flex:1;min-width:0}.dish:first-child{border-top:0}.dish.off{opacity:.6}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:44px;height:44px;border-radius:10px;border:1px solid #CFC3C1;background:#fff;font-size:20px;font-weight:700}
+.sticky{position:sticky;top:80px}
+.line{display:flex;justify-content:space-between;gap:12px;padding:6px 0}.total{font-size:22px;font-weight:800;border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
+.done{background:var(--ok);border-radius:14px;padding:16px;margin-top:14px}
+.wa{background:#fff;border-radius:4px 14px 14px 14px;padding:12px 14px;margin:10px 0;font-size:15px}
+/* путь гостя */
+.path{counter-reset:p;list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.path li{counter-increment:p;border-top:3px solid var(--rose);padding-top:12px}.path li::before{content:counter(p);font:400 28px 'Yeseva One',serif;color:var(--rose)}
+.cmp{width:100%;border-collapse:collapse}.cmp th,.cmp td{text-align:left;padding:12px 16px;border-top:1px solid var(--line);vertical-align:top;width:50%}.cmp th{border:0;font-size:14px}.cmp td:last-child{font-weight:600}
+ul.ck{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}ul.ck li{padding-left:24px;position:relative}ul.ck li::before{content:"✓";position:absolute;left:0;color:var(--leaf);font-weight:800}
+/* прайс */
+.pkg{display:flex;flex-direction:column;gap:14px}.pkg.on{outline:3px solid var(--rose);outline-offset:-1px}.pkg .btn{margin-top:auto}
+.big{font-size:30px;font-weight:800;line-height:1.2}
+.bar{display:flex;height:36px;border-radius:10px;overflow:hidden;margin-bottom:16px}
+.cost{display:grid;grid-template-columns:14px minmax(0,190px) 90px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}.cost i{width:14px;height:14px;border-radius:4px}.cost b.num{text-align:right}
+.sl{display:grid;gap:4px;font-size:15px;font-weight:600}.sl span{display:flex;justify-content:space-between;gap:12px}.sl input{width:100%;height:32px;accent-color:var(--rose)}
+.res{background:var(--green);color:#fff;border-radius:16px;padding:26px;display:grid;gap:16px}.res small{display:block;color:#C3D2C9;font-size:14px}.res b{font-size:24px}.res .net{font-size:36px;color:#F1C6CB}
+/* админка */
+.kpi b{display:block;font-size:30px;line-height:1.2}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0}.item .act{align-self:center}
+.mini{min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid var(--rose);background:#fff;color:var(--rose);font-weight:700;font-size:14px}
+.sw{flex:none;width:52px;height:44px;border:0;background:none;padding:8px 0}.sw::before{content:"";display:block;width:52px;height:28px;border-radius:99px;background:radial-gradient(circle at 14px 14px,#fff 10px,transparent 11px),#A8A19F}.sw[aria-pressed=true]::before{background:radial-gradient(circle at 38px 14px,#fff 10px,transparent 11px),var(--leaf)}
+.set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}.set small{display:block;color:var(--mute);font-size:13px}
+.log{display:grid;gap:8px;font-size:14px}.log div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px}.log span{color:var(--mute)}
+footer{padding:24px;text-align:center;font-size:13px;color:var(--mute)}
+@media (max-width:820px){
+.w{padding:0 16px}section{padding:32px 0;scroll-margin-top:88px}
+#nav .w{display:block;padding-top:6px}#nav b{font-size:18px}
+#nav nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px}#nav button{padding:6px 2px;font-size:14px}#nav .l{display:none}#nav .s{display:inline}
+.hero .w,.two{grid-template-columns:minmax(0,1fr)}.hero .w{gap:0}.hero .t{padding:36px 0 24px}.hero p{font-size:16px}.arches{max-height:230px}
+.fields{grid-template-columns:1fr 1fr}.sticky{position:static}.hall{gap:8px;padding:12px}
+.cmp th,.cmp td{padding:10px 8px;font-size:14px}.cost{grid-template-columns:14px minmax(0,1fr) auto}.cost p{grid-column:2/-1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="nav"><div class="w"><b>Arabis <small>· демо</small></b><nav aria-label="Разделы">
+<button type="button" data-go="site"><span class="l">Сайт ресторана</span><span class="s">Сайт</span></button>
+<button type="button" data-go="services"><span class="l">Сервисы и выгода</span><span class="s">Сервисы</span></button>
+<button type="button" data-go="pricing"><span class="l">Прайс и расходы</span><span class="s">Прайс</span></button>
+<button type="button" data-go="admin"><span class="l">Админ-панель</span><span class="s">Админ</span></button>
+</nav></div></header>
+<main id="app"></main>
+<footer>Демо-версия для презентации, не официальный сайт Arabis. Адрес, график и рейтинг — из 2ГИС, декабрь 2026. Блюда, цены меню, схема зала, гости и заказы — примеры.</footer>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fmt=n=>Math.round(n).toLocaleString('ru-RU'), T=n=>fmt(n)+' ₸';
+const now=()=>new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const dlabel=s=>s.slice(8)+'.'+s.slice(5,7);
+
+const BR={
+ moskva:{n:'ЖК Moskva',addr:'8-й микрорайон, 41/6, 1 этаж',near:'метро «Москва», 100 м; рядом 5 парковок',h:'09:00–02:00',tel:'+77759967756',telL:'+7 775 996 77 56',ig:'arabis.abaya',rate:'4,8',cnt:2551,id:'70000001037570909',
+  extra:['Завтраки','Бизнес-ланч от 3 590 ₸, 12:00–18:00','Летняя веранда','Спортивные трансляции','Банкеты'],
+  tables:[['У окна',[[1,2],[2,2],[3,4],[4,4]]],['Основной зал',[[5,4],[6,4],[7,6],[8,6]]],['Для компаний',[[9,8],[10,10]]]]}
+};
+const MENU=[['Горячее',[[1,'Том-ям с креветками','Острый суп с кокосовым молоком',4200],[2,'Рамен с курицей','Насыщенный бульон, лапша, яйцо',3600],[3,'Стейк на гриле','С овощами и соусом',8900],[4,'Паста с курицей','Сливочный соус, пармезан',3900]]],
+['Суши и пицца',[[5,'Сет роллов','24 штуки, на двоих',8500],[6,'Пицца «Маргарита»','Томаты, моцарелла, базилик',3700],[7,'Хачапури','С сыром и желтком',3400]]],
+['Бургеры и закуски',[[8,'Бургер с говядиной','С картофелем фри',3900],[9,'Крылышки','В остром соусе',3300],[10,'Салат с курицей','Свежие овощи, соус',3200]]],
+['Напитки',[[11,'Капучино','С собой или в зале',1400],[12,'Смузи','Ягодный или манго',2200]]]];
+const DISH={};MENU.forEach(c=>c[1].forEach(d=>DISH[d[0]]={id:d[0],n:d[1],d:d[2],p:d[3]}));
+
+const S={view:'site',br:'moskva',bk:{date:day(1),time:'19:00',g:2,t:null,name:''},bkDone:null,cat:0,cart:{},mode:'delivery',odDone:null,stop:{},pkg:'standard',
+ calc:{orders:300,check:8000,comm:25,share:20,cour:800,books:400,no:10,red:30,bill:25000,marg:30},
+ rules:[['confirm','Подтверждение брони','Сразу в WhatsApp гостю',true],['remind','Напоминание за 3 часа','С кнопками «Приду» и «Отменить»',true],['status','Статус заказа','«Готовится», «В пути»',true],['review','Просьба об отзыве','Ссылка на 2ГИС после визита',true],['bday','Поздравление с днём рождения','Приглашение за 7 дней',false]],
+ books:[{id:101,d:day(),t:'19:00',n:'Алия',g:4,tb:3,br:'moskva',s:0},{id:102,d:day(),t:'20:30',n:'Тимур',g:2,tb:1,br:'moskva',s:1},{id:103,d:day(1),t:'18:00',n:'Мадина',g:8,tb:9,br:'moskva',s:1}],
+ orders:[{id:501,n:'Санжар',mode:'delivery',sum:11700,items:'Сет роллов, Салат с курицей',br:'moskva',s:1},{id:502,n:'Дана',mode:'pickup',sum:5300,items:'Бургер с говядиной, Капучино',br:'moskva',s:0}],
+ log:[[now(),'Демо запущено: брони и заказы с сайта появятся здесь']],next:600};
+const rule=k=>S.rules.find(r=>r[0]===k)[3];
+const log=t=>{S.log.unshift([now(),t]);S.log=S.log.slice(0,10)};
+const BS=[['Новая','y','Подтвердить'],['Подтверждена','b','Гость пришёл'],['Гость в зале','g','Завершить'],['Завершена','n','']];
+const OS=[['Новый','y','Принять'],['Готовится','b','Готов'],['Готов','g','Выдать'],['Выдан','n','']];
+
+function arches(){const petals=[];for(let i=0;i<46;i++){const x=20+(i*73)%470,y=8+((i*37)%70)+(x<190?26:0),r=5+(i%4)*2;petals.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="${['#E6B3B8','#D98C98','#F3DDDD','#6E8F79'][i%4]}"/>`)}
+ return `<svg class="arches" viewBox="0 0 500 400" aria-hidden="true" preserveAspectRatio="xMidYMax slice"><g fill="none" stroke="#54705F" stroke-width="2"><path d="M40 400V210a90 90 0 0 1 180 0v190"/></g><path d="M58 400V212a72 72 0 0 1 144 0v188z" fill="#2E5142"/><path d="M250 400V180a100 100 0 0 1 200 0v220z" fill="#F3DDDD"/><path d="M272 400V184a78 78 0 0 1 156 0v216z" fill="#A93F56"/><circle cx="350" cy="205" r="34" fill="#F3DDDD"/><ellipse cx="350" cy="322" rx="92" ry="13" fill="#F8F5F4"/><path d="M344 334h12v66h-12z" fill="#F8F5F4"/><path d="M322 309c0-26 56-26 56 0z" fill="#1F3A2E"/><circle cx="350" cy="287" r="4" fill="#1F3A2E"/><ellipse cx="130" cy="346" rx="62" ry="10" fill="#E6B3B8"/><path d="M125 354h10v46h-10z" fill="#E6B3B8"/><path d="M118 338l4-28h16l4 28z" fill="#F8F5F4"/><g>${petals.join('')}</g></svg>`}
+
+/* ---------- 1. САЙТ ---------- */
+function vSite(){const b=BR[S.br];return `
+<section class="hero"><div class="w"><div class="t"><h1>Ужин в Arabis: стол за минуту, доставка без звонков</h1>
+<p>Паназиатская и европейская кухня в ЖК Moskva, рядом с метро «Москва». Выберите стол на схеме зала или соберите заказ домой.</p>
+<div class="row"><a class="btn" href="#booking">Забронировать стол</a><a class="btn alt" href="#order">Заказать онлайн</a></div>
+<div class="facts"><div><b>4,8 ★</b><span>рейтинг в 2ГИС</span></div><div><b>${fmt(2551)}</b><span>оценок гостей</span></div><div><b>До 02:00</b><span>каждый день</span></div></div></div>${arches()}</div></section>
+<section><div class="w"><h2 style="margin-bottom:18px">Где мы находимся</h2><div class="card" id="brinfo">${brInfo()}</div></div></section>
+<section id="booking"><div class="w"><h2>Забронировать стол</h2><p class="lead">Укажите время и число гостей, затем выберите свободный стол.</p>
+<div class="two"><div class="card"><div class="fields">
+<label class="f">Дата<input type="date" data-bk="date" min="${day()}" value="${S.bk.date}"></label>
+<label class="f">Время<select data-bk="time">${['12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00','21:00','22:00'].map(t=>`<option${t===S.bk.time?' selected':''}>${t}</option>`).join('')}</select></label>
+<label class="f">Гостей<select data-bk="g">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option${n===S.bk.g?' selected':''}>${n}</option>`).join('')}</select></label></div>
+<div id="hall">${hall()}</div></div><div class="card sticky" id="bksum">${bkSum()}</div></div></div></section>
+<section id="order"><div class="w"><h2>Онлайн-заказ</h2><p class="lead">Заказ идёт напрямую в ресторан, без комиссии агрегатора. Названия и цены блюд здесь примерные.</p>
+<div class="two"><div class="card"><div class="seg" id="cats">${MENU.map((c,i)=>`<button type="button" data-cat="${i}" aria-pressed="${i===S.cat}">${c[0]}</button>`).join('')}</div><div id="dishes" style="margin-top:10px">${dishes()}</div></div>
+<div class="card sticky" id="cart">${cart()}</div></div></div></section>
+<section><div class="w"><h2>Ещё на сайте</h2><div class="grid" style="margin-top:18px">
+<div class="card"><h3>Банкеты и дни рождения</h3><p class="small">Заявка с датой, числом гостей и бюджетом. Менеджер получает готовые данные для расчёта.</p></div>
+<div class="card"><h3>Бизнес-ланч</h3><p class="small">От 3 590 ₸ с 12:00 до 18:00. Меню дня обновляется в админ-панели.</p></div>
+<div class="card"><h3>Меню по QR на столе</h3><p class="small">Гость видит актуальные блюда и цены на своём языке, без печати новых меню.</p></div>
+<div class="card"><h3>Отзывы гостей</h3><p class="small">В 2ГИС гости часто пишут о персонале, еде и атмосфере. <a href="https://2gis.kz/almaty/firm/${BR[S.br].id}/tab/reviews" target="_blank" rel="noopener">Читать отзывы</a></p></div></div></div></section>`}
+function brInfo(){const b=BR[S.br];return `<div class="two"><div><h3>${b.n}, ${b.addr}</h3><p>Ежедневно ${b.h}</p><p class="small">${b.near}</p><div class="row" style="margin-top:12px">${b.extra.map(x=>`<span class="tag">${x}</span>`).join('')}</div></div><div class="row"><a class="btn alt" href="tel:${b.tel}">${b.telL}</a><a class="btn alt" target="_blank" rel="noopener" href="https://2gis.kz/almaty/firm/${b.id}">2ГИС ${b.rate} ★</a><a class="btn alt" target="_blank" rel="noopener" href="https://instagram.com/${b.ig}">Instagram</a></div></div>`}
+const busy=id=>S.books.some(b=>b.br===S.br&&b.d===S.bk.date&&b.t===S.bk.time&&b.tb===id&&b.s<3)||((id*7+parseInt(S.bk.time)*3+ +S.bk.date.slice(8))%5===0);
+function hall(){return `<div class="hall">${BR[S.br].tables.map(z=>`<div class="zone">${z[0]}</div>`+z[1].map(([id,n])=>{const b=busy(id),sm=n<S.bk.g;return `<button type="button" class="tbl${n<=4?' round':''}" data-t="${id}" ${b||sm?'disabled':''} aria-pressed="${S.bk.t===id}" aria-label="Стол ${id}, мест ${n}${b?', занят':sm?', мало мест':''}">№${id}<small>${b?'занят':n+(n<5?' места':' мест')}</small></button>`}).join('')).join('')}</div><p class="small">Пример схемы. Настоящую нарисуем по плану зала. Серые столы заняты или малы для компании.</p>`}
+function bkSum(){const k=S.bk;if(S.bkDone){const b=S.bkDone;return `<h3>Стол забронирован</h3><p class="small">Так гость увидит сообщение в WhatsApp:</p><div class="done"><div class="wa">${esc(b.n)}, ждём вас в Arabis (${BR[b.br].n}) ${dlabel(b.d)} в ${b.t}. Стол №${b.tb}, гостей: ${b.g}. Если планы изменятся, нажмите «Отменить».</div><p class="small">Это демо: ресторану и гостю ничего не отправлено.</p></div><div class="row" style="margin-top:14px"><button class="btn" data-go="admin">Увидеть в админ-панели</button><button class="btn alt" data-a="bknew">Новая бронь</button></div>`}
+ return `<h3>Ваша бронь</h3><div class="line"><span>Где</span><b>${BR[S.br].n}</b></div><div class="line"><span>Когда</span><b>${dlabel(k.date)}, ${k.time}</b></div><div class="line"><span>Гостей</span><b>${k.g}</b></div><div class="line"><span>Стол</span><b>${k.t?'№'+k.t:'не выбран'}</b></div><label class="f" style="margin:10px 0 14px">Имя<input data-bk="name" maxlength="30" autocomplete="off" placeholder="Например, Алия" value="${esc(k.name)}"></label><button class="btn" style="width:100%" data-a="book" ${k.t?'':'disabled'}>${k.t?'Забронировать':'Сначала выберите стол'}</button>`}
+function dishes(){return MENU[S.cat][1].map(d=>{const q=S.cart[d[0]]||0,off=S.stop[d[0]];return `<div class="dish${off?' off':''}"><div><b>${d[1]}</b><p class="small">${off?'Сегодня закончилось':d[2]}</p><b class="num">${T(d[3])}</b></div>${off?'<span class="tag n">Стоп-лист</span>':q?`<div class="qty"><button data-q="${d[0]},-1" aria-label="Убрать: ${d[1]}">−</button><b class="num">${q}</b><button data-q="${d[0]},1" aria-label="Добавить: ${d[1]}">+</button></div>`:`<button class="mini" data-q="${d[0]},1" aria-label="Добавить: ${d[1]}">Добавить</button>`}</div>`}).join('')}
+const items=()=>Object.entries(S.cart).filter(([,q])=>q>0).map(([i,q])=>({...DISH[i],q}));
+const sum=()=>items().reduce((a,d)=>a+d.p*d.q,0);
+function cart(){if(S.odDone){const o=S.odDone;return `<h3>Заказ №${o.id} принят</h3><div class="done"><div class="wa">Заказ №${o.id} на ${T(o.sum)} принят. ${o.mode==='delivery'?'Сообщим, когда курьер выедет.':'Сообщим, когда можно забирать.'}</div><p class="small">Это демо: заказ не отправлен и деньги не списаны.</p></div><div class="row" style="margin-top:14px"><button class="btn" data-go="admin">Увидеть в админ-панели</button><button class="btn alt" data-a="odnew">Новый заказ</button></div>`}
+ const it=items();return `<h3>Корзина</h3><div class="seg" style="margin:6px 0 12px"><button data-mode="delivery" aria-pressed="${S.mode==='delivery'}">Доставка</button><button data-mode="pickup" aria-pressed="${S.mode==='pickup'}">Самовывоз</button></div>${it.length?it.map(d=>`<div class="line"><span>${d.n} × ${d.q}</span><b class="num">${T(d.p*d.q)}</b></div>`).join('')+`<div class="line total"><span>Итого</span><span class="num">${T(sum())}</span></div>${S.mode==='delivery'?'<p class="small">Стоимость доставки зависит от адреса.</p>':`<p class="small">Забрать: ${BR[S.br].n}</p>`}`:'<p class="small">Добавьте блюда из меню, и здесь появится сумма.</p>'}<button class="btn" style="width:100%;margin-top:14px" data-a="order" ${it.length?'':'disabled'}>Оформить заказ</button>`}
+
+/* ---------- 2. СЕРВИСЫ ---------- */
+const SRV=[['Бронь стола со схемой зала','Гость сам выбирает время и стол, даже ночью.','Меньше звонков в час пик, видно загрузку зала','Старт: заявка. Стандарт: схема'],
+['Онлайн-заказ: доставка и самовывоз','Корзина, заказ и статус на вашем сайте.','Нет комиссии агрегатора с этих заказов','Стандарт'],
+['QR-меню на столе','Меню открывается с телефона, цены меняются за минуту.','Не нужно перепечатывать меню','Старт'],
+['Стоп-лист','Повар отмечает, что закончилось, и блюдо снимается с заказа.','Меньше отмен и извинений перед гостями','Стандарт'],
+['Напоминания о брони','Сообщение за 3 часа с кнопками «Приду» и «Отменить».','Освободившийся стол можно отдать другим','Стандарт'],
+['Просьба об отзыве','После визита приходит ссылка на 2ГИС.','Больше свежих отзывов в карточке','Стандарт'],
+['Заявка на банкет','Дата, число гостей, бюджет и пожелания в одной форме.','Крупные заказы не теряются в переписке','Старт'],
+['Бизнес-ланч для офисов','Компания заказывает обеды на команду до 11:00.','Загрузка кухни в дневные часы','Стандарт'],
+['Бонусы и дни рождения','Бонусы за визиты и приглашение за неделю до праздника.','Повод вернуться и привести компанию','Про'],
+['Связка с кассой','Заказы с сайта попадают в iiko, r_keeper или Poster.','Без ручного ввода и ошибок','Про'],
+['Онлайн-оплата и депозит','Предоплата заказа или депозит за большой стол.','Меньше неявок в пятницу и субботу','Про'],
+['ИИ-администратор','Отвечает в WhatsApp о меню, графике и брони 24/7.','Гость не ждёт ответа и не уходит к соседям','Про']];
+function vServices(){const tg={'Старт':'b','Стандарт':'g','Про':''};return `
+<section class="hero"><div class="w" style="display:block"><div class="t"><h1>Сервисы, которые приводят гостей и берут на себя рутину</h1><p style="max-width:640px">Что получает гость, что делает система и какая от этого выгода ресторану.</p></div></div></section>
+<section><div class="w"><h2>Путь гостя</h2><p class="lead">Администратор подключается только там, где нужен человек.</p><ol class="path">
+${[['Находит Arabis','2ГИС, Instagram или Google ведут на сайт'],['Смотрит меню','Актуальные блюда и цены'],['Бронирует или заказывает','Сам, за минуту, в любое время'],['Получает подтверждение','Сообщение в WhatsApp с деталями'],['Приходит или ждёт курьера','Напоминание о брони, статус заказа'],['Возвращается','Отзыв в 2ГИС, бонусы, приглашение']].map(x=>`<li><h3>${x[0]}</h3><p class="small">${x[1]}</p></li>`).join('')}</ol></div></section>
+<section><div class="w"><h2>12 сервисов на выбор</h2><p class="lead">Метка показывает, с какого пакета доступен сервис.</p><div class="grid" style="--m:300px">
+${SRV.map(s=>`<div class="card"><div style="margin-bottom:8px"><span class="tag ${tg[s[3].split(':')[0]]??''}">${s[3]}</span></div><h3>${s[0]}</h3><p class="small">${s[1]}</p><p style="margin-top:10px;font-size:15px"><b>Выгода:</b> ${s[2]}</p></div>`).join('')}</div>
+<div class="row" style="margin-top:22px"><button class="btn" data-go="site" data-to="booking">Попробовать бронь</button><button class="btn alt" data-go="site" data-to="order">Попробовать заказ</button></div></div></section>
+<section><div class="w"><h2>Что меняется</h2><div class="card" style="padding:0;margin-top:16px"><table class="cmp"><thead><tr><th>Без системы</th><th>С сайтом и автоматизацией</th></tr></thead><tbody>
+${[['Бронь по звонку или в переписке','Бронь на сайте 24/7, стол сразу занят в схеме'],['Комиссия агрегатора с каждого заказа','Постоянные гости заказывают напрямую'],['Гость не пришёл, стол пустует','Напоминание и отмена в одно нажатие'],['Меню в Instagram и на бумаге расходится','Одно меню для сайта, QR и заказов'],['Записи в тетради, звонки и чаты отдельно','Брони и заказы в одной панели']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div></div></section>
+<section><div class="w"><h2>Кому что даёт</h2><div class="grid" style="margin-top:16px">
+${[['Владельцу',['Видно выручку с сайта и загрузку зала','Меньше зависимости от агрегаторов','База гостей принадлежит ресторану']],['Администратору',['Брони и заказы в одном окне','Меньше звонков и ручных записей','Стоп-лист в одно нажатие']],['Гостю',['Выбор конкретного стола','Актуальные цены и блюда','Понятный статус заказа']]].map(r=>`<div class="card"><h3>${r[0]}</h3><ul class="ck">${r[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}
+<div class="card"><h3>Что нужно для запуска</h3><ul class="ck"><li>Меню с ценами и фото блюд</li><li>План зала</li><li>Номер для WhatsApp Business</li><li>Условия и зоны доставки</li></ul></div></div></div></section>`}
+
+/* ---------- 3. ПРАЙС ---------- */
+const C={server:['Сервер и база','Здесь работают сайт, админ-панель и база гостей.','#1F3A2E'],backup:['Копии и мониторинг','Ежедневная копия данных и проверка, что сайт открывается.','#6E8F79'],domain:['Домен и SSL','Адрес сайта и защищённое соединение.','#B9C9BE'],wa:['Сообщения WhatsApp','Уведомления ресторану, подтверждения и напоминания гостям. Оплата Meta за сообщения.','#D9A441'],ai:['ИИ-администратор','Оплата за ответы гостям в WhatsApp.','#E6B3B8'],sup:['Поддержка и правки','Меню, цены, акции, исправления и помощь персоналу.','#A93F56']};
+const P={start:{n:'Старт',t:'Сайт с меню и заявками на бронь',one:300000,mon:25000,f:['Сайт с меню и контактами','QR-меню для столов','Заявка на бронь и банкет','Уведомления в WhatsApp','Мобильная версия'],m:{server:10000,backup:2000,domain:1000,wa:3000,sup:9000},o:[['Дизайн и вёрстка',170000,'Сайт в стиле Arabis'],['Бронь, банкет, уведомления',60000,'Заявки приходят в WhatsApp'],['Меню и QR-коды',40000,'Наполнение и макет для печати'],['Политика и согласия',30000,'Документы для сбора данных гостей']]},
+standard:{n:'Стандарт',t:'Бронь со схемой зала и онлайн-заказ',one:550000,mon:65000,rec:1,f:['Всё из «Старт»','Выбор стола на схеме зала','Онлайн-заказ: доставка и самовывоз','Админ-панель для броней и заказов','Стоп-лист','Напоминания и просьбы об отзыве','Бизнес-ланч для офисов'],m:{server:12000,backup:3000,domain:1000,wa:15000,sup:34000},o:[['Дизайн и разработка сайта',220000,'Главная, меню, бронь, банкеты'],['Онлайн-заказ',110000,'Корзина, доставка, самовывоз, статусы'],['Админ-панель и схема зала',120000,'Брони, заказы, стоп-лист'],['Подключение WhatsApp',50000,'Шаблоны сообщений и одобрение Meta'],['Меню, QR и документы',50000,'Наполнение, согласия, политика']]},
+pro:{n:'Про',t:'Касса, оплата, бонусы и ИИ',one:1100000,mon:110000,f:['Всё из «Стандарт»','Связка с iiko, r_keeper или Poster','Онлайн-оплата и депозит','Бонусы и дни рождения','ИИ-администратор 24/7','Аналитика рекламы','Приоритетная поддержка'],m:{server:15000,backup:3000,domain:1000,wa:17000,ai:12000,sup:62000},o:[['Всё из «Стандарт»',550000,'Сайт, заказ, админ-панель, WhatsApp'],['Связка с кассой',250000,'Заказы и меню без ручного ввода'],['Оплата, депозит, бонусы',150000,'Приём оплаты и программа лояльности'],['ИИ-администратор',150000,'Настройка на меню и правилах ресторана']]}};
+const SL=[['orders','Заказов через агрегаторы в месяц',0,1500,50,''],['check','Средний заказ',3000,20000,500,' ₸'],['comm','Комиссия агрегатора',0,40,1,' %'],['share','Доля, которая перейдёт на сайт (оценка)',0,60,5,' %'],['cour','Ваши расходы на доставку одного заказа',0,3000,100,' ₸'],['books','Броней в месяц',0,1500,50,''],['no','Неявки сейчас',0,30,1,' %'],['red','На сколько снизятся неявки (оценка)',0,60,5,' %'],['bill','Средний счёт стола',5000,100000,5000,' ₸'],['marg','Прибыль со счёта до подписки',10,70,5,' %']];
+function vPricing(){return `<section><div class="w"><h1 style="font-size:clamp(32px,5vw,48px)">Прайс для Arabis</h1><p class="lead" style="margin-top:12px">Три пакета для ресторана в ЖК Moskva. Ниже видно, за что вы платите и когда это окупится.</p><div class="grid" id="pk" style="--m:290px">${pkgs()}</div></div></section>
+<section><div class="w" id="cost">${cost()}</div></section>
+<section><div class="w"><h2>Калькулятор окупаемости</h2><p class="lead">Цифры для примера. Подставьте свои: это расчёт, а не обещание результата.</p><div class="two"><div class="card" style="display:grid;gap:14px">${SL.map(s=>`<label class="sl"><span>${s[1]}<b class="num" id="o-${s[0]}">${fmt(S.calc[s[0]])+s[5]}</b></span><input type="range" data-sl="${s[0]}" min="${s[2]}" max="${s[3]}" step="${s[4]}" value="${S.calc[s[0]]}"></label>`).join('')}</div><div class="res sticky" id="res" aria-live="polite">${res()}</div></div></div></section>
+<section><div class="w"><div class="grid" style="--m:300px"><div class="card"><h3>Сроки</h3><ul class="ck"><li>Старт — около 2 недель</li><li>Стандарт — 3–4 недели</li><li>Про — 5–7 недель, зависит от кассы</li></ul></div><div class="card"><h3>Что остаётся у вас</h3><ul class="ck"><li>Сайт и домен</li><li>База гостей и история заказов</li><li>Обучение персонала, 1 час</li></ul></div><div class="card"><h3>Оплачивается отдельно</h3><ul class="ck"><li>Реклама в Google, 2ГИС и Instagram</li><li>Фотосъёмка блюд</li><li>Комиссия банка за онлайн-оплату</li><li>Лицензия кассы и её модулей</li></ul></div></div></div></section>`}
+function pkgs(){return Object.entries(P).map(([k,p])=>`<div class="card pkg${k===S.pkg?' on':''}"><div class="row between"><h3 style="font-size:22px;margin:0">${p.n}</h3>${p.rec?'<span class="tag g">Рекомендуем</span>':''}</div><p class="small">${p.t}</p><div><div class="big num">${T(p.one)}</div><span class="small">один раз за запуск</span></div><div><b class="num" style="font-size:20px;color:var(--rose)">${T(p.mon)} в месяц</b></div><ul class="ck">${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn${k===S.pkg?'':' alt'}" data-pkg="${k}" aria-pressed="${k===S.pkg}">${k===S.pkg?'Выбран':'Выбрать'}</button></div>`).join('')}
+function cost(){const p=P[S.pkg];return `<h2>Из чего складывается «${p.n}»</h2><p class="lead">За первый год: ${T(p.one+p.mon*12)} (запуск и 12 месяцев подписки).</p><div class="grid" style="--m:340px"><div class="card"><h3>Подписка: ${T(p.mon)} в месяц</h3><div class="bar" aria-hidden="true">${Object.entries(p.m).map(([k,v])=>`<div style="width:${v/p.mon*100}%;background:${C[k][2]}"></div>`).join('')}</div>${Object.entries(p.m).map(([k,v])=>`<div class="cost" style="grid-template-columns:14px minmax(0,1fr) auto"><i style="background:${C[k][2]}"></i><b>${C[k][0]}</b><b class="num">${T(v)}</b><p class="small" style="grid-column:2/-1">${C[k][1]}</p></div>`).join('')}</div><div class="card"><h3>Запуск: ${T(p.one)}</h3>${p.o.map(o=>`<div class="item"><div><b>${o[0]}</b><p class="small">${o[2]}</p></div><b class="num">${T(o[1])}</b></div>`).join('')}</div></div>`}
+function res(){const c=S.calc,p=P[S.pkg],st=S.pkg==='start',mv=c.orders*c.share/100,a=st?0:mv*(c.check*c.comm/100-c.cour),tb=c.books*c.no/100*c.red/100,b=st?0:tb*c.bill*c.marg/100,n=a+b-p.mon;
+ const sg=x=>(x<0?'−':'+')+T(Math.abs(x));
+ return `<div><small>Экономия на комиссии: ${fmt(st?0:mv)} заказов</small><b class="num">${sg(a)}</b></div><div><small>Прибыль со спасённых столов: ${fmt(st?0:tb)}</small><b class="num">${sg(b)}</b></div><div><small>Подписка «${p.n}»</small><b class="num">−${T(p.mon)}</b></div><div style="border-top:1px solid #54705F;padding-top:14px"><small>Итог в месяц</small><b class="net num">${sg(n)}</b></div><p>${st?'В «Старт» нет онлайн-заказа и напоминаний, поэтому эти две выгоды не считаются.':n>0?`Запуск за ${T(p.one)} окупится примерно за ${Math.ceil(p.one/n)} мес.`:'При таких цифрах подписка не окупается. Подойдёт пакет поменьше.'}</p>`}
+
+/* ---------- 4. АДМИНКА ---------- */
+function vAdmin(){const act=S.books.filter(b=>b.s<3),od=S.orders.filter(o=>o.s<3);return `<section style="padding-top:28px"><div class="w"><div class="row between" style="margin-bottom:18px"><div><h1 style="font-size:34px">Админ-панель</h1><p class="small">ЖК Moskva, демо-данные</p></div><div class="row"><button class="btn" data-a="simb">+ Бронь с сайта</button><button class="btn alt" data-a="simo">+ Заказ с сайта</button></div></div>
+<div class="grid kpi" style="--m:150px;margin-bottom:20px">${[['Активные брони',act.length],['Гостей ждём',act.reduce((a,b)=>a+b.g,0)],['Заказы в работе',od.length],['Сумма заказов',T(S.orders.reduce((a,o)=>a+o.sum,0))]].map(k=>`<div class="card"><span class="small">${k[0]}</span><b class="num">${k[1]}</b></div>`).join('')}</div>
+<div class="two"><div style="display:grid;gap:20px"><div class="card"><h3>Брони</h3>${S.books.map(b=>`<div class="item"><div><b>${dlabel(b.d)}, ${b.t} · ${esc(b.n)}</b><p class="small">Стол №${b.tb}, гостей: ${b.g}</p><span class="tag ${BS[b.s][1]}">${BS[b.s][0]}</span></div>${BS[b.s][2]?`<button class="mini act" data-nb="${b.id}">${BS[b.s][2]}</button>`:''}</div>`).join('')}</div>
+<div class="card"><h3>Заказы</h3>${S.orders.map(o=>`<div class="item"><div><b>№${o.id} · ${T(o.sum)} · ${o.mode==='delivery'?'доставка':'самовывоз'}</b><p class="small">${esc(o.n)}. ${o.items}</p><span class="tag ${OS[o.s][1]}">${OS[o.s][0]}</span></div>${OS[o.s][2]?`<button class="mini act" data-no="${o.id}">${OS[o.s][2]}</button>`:''}</div>`).join('')}</div></div>
+<div style="display:grid;gap:20px"><div class="card"><h3>Журнал</h3><div class="log">${S.log.map(l=>`<div><span>${l[0]}</span><p>${esc(l[1])}</p></div>`).join('')}</div></div>
+<div class="card"><h3>Автоматизация</h3>${S.rules.map(r=>`<div class="set"><div><b>${r[1]}</b><small>${r[2]}</small></div><button class="sw" data-rule="${r[0]}" aria-pressed="${r[3]}" aria-label="${r[1]}"></button></div>`).join('')}</div>
+<div class="card"><h3>Блюда в продаже</h3><p class="small">Выключите блюдо, и на сайте его нельзя будет заказать.</p>${[1,3,5,8,9].map(i=>`<div class="set"><b>${DISH[i].n}</b><button class="sw" data-stop="${i}" aria-pressed="${!S.stop[i]}" aria-label="${DISH[i].n} в продаже"></button></div>`).join('')}</div></div></div></div></section>`}
+
+/* ---------- ЛОГИКА ---------- */
+const V={site:vSite,services:vServices,pricing:vPricing,admin:vAdmin};
+const set=(id,h)=>{const e=$(id);if(e)e.innerHTML=h};
+function draw(){$('#app').innerHTML=V[S.view]();$$('#nav button').forEach(b=>b.dataset.go===S.view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+function go(v,to){S.view=v;draw();history.replaceState(null,'','#'+v);const e=to&&document.getElementById(to);e?e.scrollIntoView():scrollTo({top:0,behavior:'instant'})}
+function bkDraw(){set('#hall',hall());set('#bksum',bkSum())}
+function addBook(b){S.books.unshift(b);log(`Новая бронь: ${b.n}, стол №${b.tb}`);if(rule('confirm'))log(`Подтверждение отправлено в WhatsApp: ${b.n}`);if(rule('remind'))log(`Напоминание за 3 часа запланировано: ${b.n}`)}
+function addOrder(o){S.orders.unshift(o);log(`Новый заказ №${o.id} на ${T(o.sum)}`);if(rule('status'))log(`Гость получил сообщение: заказ №${o.id} принят`)}
+const ACT={
+ book(){const k=S.bk;if(!k.t)return;const b={id:++S.next,d:k.date,t:k.time,n:k.name.trim()||'Гость',g:k.g,tb:k.t,br:S.br,s:0};addBook(b);S.bkDone=b;k.t=null;bkDraw()},
+ bknew(){S.bkDone=null;bkDraw()},
+ order(){if(!items().length)return;const o={id:++S.next,n:'Гость с сайта',mode:S.mode,sum:sum(),items:items().map(d=>d.n+(d.q>1?' × '+d.q:'')).join(', '),br:S.br,s:0};addOrder(o);S.odDone=o;S.cart={};set('#cart',cart());set('#dishes',dishes())},
+ odnew(){S.odDone=null;set('#cart',cart())},
+ simb(){const i=++S.next;addBook({id:i,d:day(1),t:['18:00','19:30','21:00'][i%3],n:['Аружан','Нурлан','Жанна','Ерлан'][i%4],g:2+i%4,tb:4+i%4,br:S.br,s:0});draw()},
+ simo(){const i=++S.next,a=DISH[1+i%10],b=DISH[11+i%2];addOrder({id:i,n:['Асель','Руслан','Камила'][i%3],mode:i%2?'delivery':'pickup',sum:a.p+b.p,items:a.n+', '+b.n,br:S.br,s:0});draw()}};
+document.addEventListener('click',e=>{const b=e.target.closest('button,a[href^="#"]');if(!b)return;const d=b.dataset;
+ if(b.tagName==='A'){e.preventDefault();document.getElementById(b.getAttribute('href').slice(1))?.scrollIntoView();return}
+ if(d.go)return go(d.go,d.to);
+ if(d.a)return ACT[d.a]();
+ if(d.t){S.bk.t=+d.t;S.bkDone=null;bkDraw();return}
+ if(d.cat){S.cat=+d.cat;$$('[data-cat]').forEach(x=>x.setAttribute('aria-pressed',x===b));set('#dishes',dishes());return}
+ if(d.q){const[i,n]=d.q.split(',').map(Number);S.odDone=null;S.cart[i]=Math.max(0,(S.cart[i]||0)+n);set('#dishes',dishes());set('#cart',cart());return}
+ if(d.mode){S.mode=d.mode;set('#cart',cart());return}
+ if(d.pkg){S.pkg=d.pkg;set('#pk',pkgs());set('#cost',cost());set('#res',res());return}
+ if(d.nb){const x=S.books.find(y=>y.id==d.nb);x.s++;log(`Бронь ${x.n}: ${BS[x.s][0].toLowerCase()}`);if(x.s===3&&rule('review'))log(`Ссылка на отзыв в 2ГИС отправлена: ${x.n}`);return draw()}
+ if(d.no){const x=S.orders.find(y=>y.id==d.no);x.s++;log(`Заказ №${x.id}: ${OS[x.s][0].toLowerCase()}`+(rule('status')&&x.s<3?', гость получил сообщение':''));return draw()}
+ if(d.rule){const r=S.rules.find(y=>y[0]===d.rule);r[3]=!r[3];log(`${r[1]}: ${r[3]?'включено':'выключено'}`);return draw()}
+ if(d.stop){S.stop[d.stop]=!S.stop[d.stop];if(S.stop[d.stop])delete S.cart[d.stop];log(`${DISH[d.stop].n}: ${S.stop[d.stop]?'в стоп-листе':'снова в продаже'}`);return draw()}
+});
+document.addEventListener('input',e=>{const d=e.target.dataset;
+ if(d.sl){S.calc[d.sl]=+e.target.value;$('#o-'+d.sl).textContent=fmt(+e.target.value)+SL.find(s=>s[0]===d.sl)[5];set('#res',res())}
+ if(d.bk==='name')S.bk.name=e.target.value});
+document.addEventListener('change',e=>{const k=e.target.dataset.bk;if(!k||k==='name')return;if(k==='date'&&!e.target.value){e.target.value=S.bk.date;return}S.bk[k]=k==='g'?+e.target.value:e.target.value;S.bk.t=null;S.bkDone=null;bkDraw()});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h])go(h)});
+go(V[location.hash.slice(1)]?location.hash.slice(1):'site');
+</script>
+</body>
+</html>
